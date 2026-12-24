@@ -105,33 +105,27 @@ const projects = [
     demo: true,
     category: "Spreadsheet analytics",
     stack: "React · TypeScript · Gemini",
-    accent: "#9fcaff",
-    hue: "#36599f",
     summary: "Ask a spreadsheet a question, then trace the answer back to the rows it counted.",
     intro:
       "I wanted to know exactly where a dashboard total came from. QueryCanvas lets you ask a question in plain English, check the filters and calculations, and pin the resulting chart to a dashboard.",
     build:
       "In the full app, Gemini proposes a calculation. My TypeScript engine checks that plan and runs it on the rows. The public demo uses local rules to plan queries. Both versions use the same calculation engine for the charts and PDF exports.",
-    artwork:
-      '<div class="mock"><small>Revenue <span class="tag">2025 · USD</span></small><b>$1,428,509</b><span class="minibars">' +
-      fullYear.map(([, c]) => '<i style="height:' + c / 170000 + '%"></i>').join("") +
-      "</span></div>",
     widget:
       '<div class="demo-top"><span class="mono">2025 · Sample revenue</span><select id="category" aria-label="Product category"><option value="">All categories</option>' +
       ["Electronics", "Home & living", "Fashion", "Sports", "Beauty"]
         .map((name) => "<option>" + name + "</option>")
         .join("") +
       '</select></div><div id="revenue" aria-live="polite"></div><div class="barchart" id="sales-bars" role="group" aria-label="Select a month"></div><div class="demo-bottom"><span>Choose a bar to inspect a month.</span><button id="annual" class="link">Full year</button></div>',
-    setup() {
+    setup(find = byId) {
       let selected = -1;
-      const bars = byId("sales-bars");
+      const bars = find("sales-bars");
       bars.innerHTML = months
         .map((m) => '<button aria-label="' + m + '"><i></i>' + m[0] + "</button>")
         .join("");
       function draw() {
-        const values = sales[byId("category").value] || fullYear;
+        const values = sales[find("category").value] || fullYear;
         const [n, c] = selected === -1 ? sumRows(values) : values[selected];
-        byId("revenue").innerHTML =
+        find("revenue").innerHTML =
           '<div class="metric">' +
           money(c / 100) +
           "</div><span>" +
@@ -140,7 +134,7 @@ const projects = [
           digits(n) +
           " orders</span>";
         const top = Math.max(...values.map((r) => r[1]));
-        byId("annual").previousElementSibling.textContent =
+        find("annual").previousElementSibling.textContent =
           selected === -1
             ? "Choose a bar to inspect a month."
             : c === top
@@ -159,11 +153,11 @@ const projects = [
             draw();
           }),
       );
-      byId("annual").onclick = () => {
+      find("annual").onclick = () => {
         selected = -1;
         draw();
       };
-      byId("category").onchange = draw;
+      find("category").onchange = draw;
       draw();
     },
   },
@@ -173,46 +167,29 @@ const projects = [
     demo: true,
     category: "Website performance",
     stack: "TypeScript · Recharts · Cloudflare",
-    accent: "#76e4d2",
-    hue: "#15695f",
     summary: "Compare website audits across releases and decide which issues to fix first.",
     intro:
       "A performance score alone can’t tell you what changed. I built SitePulse to compare audits, explore specific findings and track fixes in an action plan.",
     build:
       "SitePulse separates quick HTML checks from Lighthouse measurements. It compares the same device and audit type across runs. A built-in analyst handles common questions, and the full app can use Gemini for follow-ups.",
-    artwork:
-      '<div class="mock"><small>Site health <span class="tag">Mobile</span></small><span class="rings">' +
-      ["#80e7ce", "#89baff", "#f7c573", "#bca4fd"]
-        .map(
-          (color, i) =>
-            '<span style="--c:' +
-            color +
-            ";--a:" +
-            scores[i][29] +
-            '%"><b>' +
-            scores[i][29] +
-            "</b></span>",
-        )
-        .join("") +
-      '</span><small class="axis">30-DAY AUDIT</small></div>',
     widget:
       '<div class="demo-top"><span class="mono">Sample audit · <span id="day-no"></span></span><select id="device" aria-label="Audit device"><option>Mobile</option><option>Desktop</option></select></div><div class="stats" id="stats" aria-live="polite"></div><input id="day" type="range" min="1" max="30" value="30" aria-label="Audit day"><div class="demo-bottom"><span>Day 1</span><span>Day 30</span></div>',
-    setup() {
+    setup(find = byId) {
       const update = () => {
-        const day = +byId("day").value;
-        byId("day-no").textContent = "Day " + day;
-        byId("stats").innerHTML = ["Performance", "Accessibility", "Best practices", "SEO"]
+        const day = +find("day").value;
+        find("day-no").textContent = "Day " + day;
+        find("stats").innerHTML = ["Performance", "Accessibility", "Best practices", "SEO"]
           .map(
             (s, i) =>
               "<div><strong>" +
-              (scores[i][day - 1] + (byId("device").value === "Desktop" ? [7, 2, 4, 0][i] : 0)) +
+              (scores[i][day - 1] + (find("device").value === "Desktop" ? [7, 2, 4, 0][i] : 0)) +
               "</strong><small>" +
               s +
               "</small></div>",
           )
           .join("");
       };
-      byId("device").onchange = byId("day").oninput = update;
+      find("device").onchange = find("day").oninput = update;
       update();
     },
   },
@@ -221,28 +198,24 @@ const projects = [
     repo: "Online-Food-Ordering-System",
     category: "Relational databases",
     stack: "MySQL · Joins · Stored procedures",
-    accent: "#ffc587",
-    hue: "#9f5935",
     summary: "Follow an order from a restaurant menu to an itemised receipt across five tables.",
     intro:
       "One order can include multiple dishes, and the same dish can appear on many orders. I modelled that relationship in MySQL and wrote a query to turn the individual rows into one receipt.",
     build:
       "OrderDetail records the quantity and connects each menu item to its order. The query multiplies quantity by price and sums the lines by order ID. I’d store the unit price at checkout in a production version so later menu changes couldn’t alter old receipts.",
-    artwork:
-      '<div class="mock receipt"><small>ORDER #001 <span>SQL</span></small><span>2 × Coffee <span>5.00</span></span><span>1 × Burger <span>5.00</span></span><span class="total">TOTAL <span>10.00</span></span></div>',
     widget:
       '<div class="demo-top"><span class="mono">Sample receipts</span><select id="order" aria-label="Customer order"><option>Order 001</option><option>Order 002</option></select></div><div id="rows" aria-live="polite"></div><button class="link" id="deliver">Mark pending orders as delivered</button>',
-    setup() {
+    setup(find = byId) {
       let delivered = false;
       const update = () => {
-        const order = byId("order").selectedIndex;
+        const order = find("order").selectedIndex;
         const items = order
           ? [["Pizza", 2, 8]]
           : [
               ["Coffee", 2, 2.5],
               ["Burger", 1, 5],
             ];
-        byId("rows").innerHTML =
+        find("rows").innerHTML =
           items
             .map(
               ([name, n, price]) =>
@@ -262,12 +235,12 @@ const projects = [
           "</b><strong>Total " +
           items.reduce((a, [, n, p]) => a + n * p, 0).toFixed(2) +
           "</strong></div>";
-        byId("deliver").textContent = delivered
+        find("deliver").textContent = delivered
           ? "Reset both orders"
           : "Mark pending orders as delivered";
       };
-      byId("order").onchange = update;
-      byId("deliver").onclick = () => {
+      find("order").onchange = update;
+      find("deliver").onclick = () => {
         delivered = !delivered;
         update();
       };
@@ -279,23 +252,19 @@ const projects = [
     repo: "Food-Management-System",
     category: "Inventory & billing",
     stack: "C++ · Classes · Command line",
-    accent: "#d2b0ff",
-    hue: "#604895",
     summary: "Calculate quantity discounts and flag low stock from the same sale.",
     intro:
       "I built a command-line tool for managing food inventory and generating bills. Try changing the quantity below to see how a sale affects both the customer’s bill and the stock count.",
     build:
       "Each food item holds its price, category and remaining quantity in memory. A line of five or more items gets a 10% discount. The stock check flags items with fewer than five left. Both checks use the same inventory record.",
-    artwork:
-      '<div class="mock code"><small><i></i><i></i><i></i></small><strong>&gt; sell</strong> 5 × Veg Wrap<br>10% discount applied<br>Total bill &nbsp; ₹360<br><strong>Low stock &nbsp;&nbsp; 3 left</strong></div>',
     widget:
       '<div class="demo-top"><span class="mono">Sample bill · 8 in stock</span><span>₹80 / wrap</span></div><label for="qty">Wraps sold &nbsp; <b id="units"></b></label><input type="range" min="1" max="8" value="5" id="qty"><div id="bill" aria-live="polite"></div>',
-    setup() {
+    setup(find = byId) {
       const update = () => {
-        const n = +byId("qty").value,
+        const n = +find("qty").value,
           discount = n >= 5 ? n * 8 : 0;
-        byId("units").textContent = n;
-        byId("bill").innerHTML =
+        find("units").textContent = n;
+        find("bill").innerHTML =
           '<div class="receipt-line">Discount <span>₹' +
           discount +
           '</span></div><div class="receipt-line">Bill total <strong>₹' +
@@ -306,7 +275,7 @@ const projects = [
           (8 - n) +
           " left</span></div>";
       };
-      byId("qty").oninput = update;
+      find("qty").oninput = update;
       update();
     },
   },
@@ -341,6 +310,13 @@ function showProject(i) {
     "</p><p class='stack-note'>" +
     p.stack +
     "</p>" +
+    (p.demo
+      ? '<figure class="interface"><img alt="' +
+        p.title +
+        ' dashboard with sample data" src="assets/' +
+        (i === 0 ? "querycanvas" : "sitepulse") +
+        '.jpg"></figure>'
+      : "") +
     '<button id="next-project" class="link" data-open="' +
     next +
     '">Next project · ' +

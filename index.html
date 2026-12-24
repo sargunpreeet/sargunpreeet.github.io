@@ -26,11 +26,12 @@
     <link rel="icon" href="assets/ss.svg" />
     <link rel="preload" as="image" href="assets/punjab.webp" />
     <link rel="preload" as="image" href="assets/express.webp" />
-    <link rel="stylesheet" href="journey.css" />
+    <link rel="stylesheet" href="journey.css?v=3" />
     <link rel="stylesheet" href="details.css" />
-    <script defer src="examples.js"></script>
-    <script defer src="journey.js"></script>
-    <script defer src="motion.js"></script>
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="examples.js?v=3"></script>
+    <script defer src="journey.js?v=3"></script>
+    <script defer src="motion.js?v=3"></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -75,9 +76,12 @@
     <div class="backdrop" aria-hidden="true">
       <img src="assets/punjab.webp" fetchpriority="high" alt="" />
       <img src="assets/valley.webp" alt="" />
-      <img src="assets/campus.webp" alt="" />
-      <img src="assets/evening.webp" alt="" />
-      <img src="assets/station.webp" alt="" />
+      <img src="assets/carriage.webp" alt="" fetchpriority="low" />
+      <img src="assets/bazaar.webp" alt="" fetchpriority="low" />
+      <img src="assets/evening.webp" alt="" fetchpriority="low" />
+      <img src="assets/dusk.webp" alt="" fetchpriority="low" />
+      <img src="assets/station.webp" alt="" fetchpriority="low" />
+      <div id="weather"></div>
       <div id="haze"></div>
     </div>
     <canvas id="air" aria-hidden="true"></canvas>
@@ -202,22 +206,35 @@
         ></a>
       </section>
       <section id="about" data-time="08:00" data-name="About" data-bg="1">
-        <div class="content spread">
-          <button class="postcard" id="portrait" aria-pressed="false" title="Turn over the photograph">
-            <span class="front"
-              ><img src="assets/portrait.webp" alt="Sargunpreet Singh" /><span
-                >Jalandhar, Punjab</span
-              ></span
+        <div class="content spread journal">
+          <div class="journal-page">
+            <span class="journal-note">A page from Punjab</span>
+            <button
+              class="postcard"
+              id="portrait"
+              aria-pressed="false"
+              aria-label="Turn over the photograph for a challenge"
+              title="Turn over the photograph"
             >
-            <span class="reverse"
-              ><strong>At the next stop</strong
-              ><span>Which month had the highest electronics revenue?</span
-              ><span>Try the QueryCanvas example to find out.</span><span>— Sargunpreet</span></span
-            >
-            <span class="flip"
-              ><svg><use href="#turn" /></svg
+              <span class="front"
+                ><img src="assets/portrait.webp" alt="Sargunpreet Singh" /><span
+                  >Jalandhar, Punjab</span
+                ></span
+              >
+              <span class="reverse"
+                ><strong>At the next stop</strong
+                ><span>Which month had the highest electronics revenue?</span
+                ><span>Choose Electronics on the laptop and tap the tallest bar.</span
+                ><span>— Sargunpreet</span></span
+              >
+              <span class="flip"
+                ><svg><use href="#turn" /></svg
+              ></span></button
+            ><span class="note-foot"
+              >Flip for a challenge
+              <svg viewBox="0 0 62 30"><path d="M2 24Q37 36 56 4M42 10 57 3 60 17" /></svg
             ></span>
-          </button>
+          </div>
           <div class="bio">
             <span class="stop"></span>
             <h2>Who’s <em>aboard?</em></h2>
@@ -226,12 +243,12 @@
               2027.
             </p>
             <p>
-              I like taking a number apart. Which orders made up a sales total? What changed between two
-              website audits? I built QueryCanvas and SitePulse AI to answer questions like these.
+              Which orders add up to a sales total? What changed between two website audits? I built
+              QueryCanvas and SitePulse AI to find out.
             </p>
             <p>
-              I also co-founded <a class="inline" href="#campus">Cravewalk</a>, where I work on a
-              different kind of problem. Can you get lunch and still make it to class?
+              I also co-founded <a class="inline" href="#campus">Cravewalk</a> to help students find
+              lunch and still make it to class.
             </p>
             <a
               class="link"
@@ -243,14 +260,22 @@
           </div>
         </div>
       </section>
-      <section id="projects" data-time="10:30" data-name="Projects" data-bg="1">
+      <section id="projects" data-time="10:30" data-name="Projects" data-bg="2">
         <div class="content work">
           <div class="project-intro">
             <span class="stop"></span>
             <h2>Selected <em>work</em></h2>
             <div class="project-list" role="group" aria-label="Choose a project"></div>
+            <div id="feature-summary" aria-live="polite"></div>
+            <div class="repo-row">
+              <a class="link" id="open-repo" target="_blank" rel="noopener"
+                >Source code <svg><use href="#up-right" /></svg></a
+              ><a class="link" id="full-app" target="_blank" rel="noopener"
+                >Live demo <svg><use href="#up-right" /></svg
+              ></a>
+            </div>
             <a
-              class="link"
+              class="link all-repos"
               href="https://github.com/sargunpreeet?tab=repositories"
               target="_blank"
               rel="noopener"
@@ -258,39 +283,41 @@
             ></a>
           </div>
           <article class="feature" aria-live="polite">
-            <div class="photo-frame">
-              <button id="project-view" class="screen" aria-label="Try this project"></button>
-              <div class="caption"><strong id="feature-name"></strong><span id="number"></span></div>
-            </div>
-            <div id="feature-summary"></div>
-            <div class="actions">
-              <button class="pill" id="try">
-                Try the example <svg><use href="#arrow" /></svg></button
-              ><a class="link" id="open-repo" target="_blank" rel="noopener"
-                >Source code <svg><use href="#up-right" /></svg
-              ></a>
-              <button id="prev" class="circle" aria-label="Previous project">
-                <svg class="left"><use href="#arrow" /></svg>
-              </button>
-              <button id="next" class="circle" aria-label="Next project">
-                <svg><use href="#arrow" /></svg>
-              </button>
+            <div class="laptop">
+              <div class="display">
+                <div class="caption">
+                  <strong id="feature-name"></strong><span id="number"></span
+                  ><button id="project-view" title="Open project details">
+                    <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" /></svg>
+                  </button>
+                </div>
+                <div id="desk-app" class="demo"></div>
+                <div class="shelf">
+                  <button id="prev" class="circle" aria-label="Previous project">
+                    <svg class="left"><use href="#arrow" /></svg></button
+                  ><button id="try">
+                    Project details <svg><use href="#arrow" /></svg></button
+                  ><button id="next" class="circle" aria-label="Next project">
+                    <svg><use href="#arrow" /></svg>
+                  </button>
+                </div>
+              </div>
             </div>
           </article>
         </div>
       </section>
-      <section id="campus" data-time="13:05" data-name="Cravewalk" data-bg="2">
+      <section id="campus" data-time="13:05" data-name="Cravewalk" data-bg="3">
         <div class="content spread">
           <div class="bio">
             <span class="stop"></span>
             <h2>Lunch <em>between classes</em></h2>
             <p>
-              At LPU, a short break can disappear on the walk across campus. As Cravewalk’s co-founder
-              and design lead, I’m exploring how to show students which food stops fit their route.
+              I lead product design at Cravewalk. On a campus as big as LPU, even a quick lunch needs a
+              little planning.
             </p>
             <p>
-              Try planning a lunch break. Choose your budget and the time you have to walk, order and
-              eat.
+              Set your budget and the time you have to walk, order and eat. Pick a meal to see what
+              you’ll have left.
             </p>
             <a
               class="link"
@@ -317,23 +344,29 @@
             </div>
             <div id="food-result" aria-live="polite"></div>
             <div id="meals"></div>
+            <div id="lunch-note" aria-live="polite"></div>
           </div>
         </div>
       </section>
-      <section id="skills" data-time="16:40" data-name="Skills" data-bg="3">
+      <section id="skills" data-time="16:40" data-name="Skills" data-bg="4">
         <div class="content spread">
           <div class="bio">
             <span class="stop"></span>
             <h2>What I <em>pack</em></h2>
-            <p>Pick a sticker to see how I use that tool.</p>
+            <p>Pick a patch inside my suitcase to see how I use that tool.</p>
             <div id="skill-info" aria-live="polite"></div>
           </div>
-          <div class="bag" role="group" aria-label="Skills on my suitcase">
-            <img src="assets/bag.webp" loading="lazy" alt="" />
+          <div class="valise">
+            <div class="bag" id="tools-inside" role="group" aria-label="Tools inside my suitcase"></div>
+            <div class="lid" aria-hidden="true">
+              <img src="assets/bag.webp" loading="lazy" alt="" />
+              <div class="lining"><b>Punjab Express</b></div>
+            </div>
+            <button id="unpack" aria-controls="tools-inside" aria-expanded="false">Open suitcase</button>
           </div>
         </div>
       </section>
-      <section id="research" data-time="18:20" data-name="Research" data-bg="3">
+      <section id="research" data-time="18:20" data-name="Research" data-bg="5">
         <div class="content spread">
           <div class="bio">
             <span class="stop"></span>
@@ -361,12 +394,12 @@
             <div class="reveal-row">
               <button id="answer" class="pill">
                 Reveal result <svg><use href="#arrow" /></svg></button
-              ><span id="response" aria-live="polite">One dot represents 1%.</span>
+              ><span id="response" aria-live="polite">Each star represents 1%.</span>
             </div>
           </div>
         </div>
       </section>
-      <section id="contact" data-time="21:00" data-name="Contact" data-bg="4">
+      <section id="contact" data-time="21:00" data-name="Contact" data-bg="6">
         <div class="content">
           <div class="bio">
             <span class="stop"></span>
@@ -397,6 +430,41 @@
             </button>
           </div>
         </div>
+        <button
+          id="lantern"
+          type="button"
+          aria-label="Station lantern"
+          aria-pressed="true"
+          title="Switch the lantern on or off"
+        >
+          <span class="beam"></span
+          ><svg aria-hidden="true" viewBox="0 0 90 140">
+            <defs>
+              <linearGradient id="brass">
+                <stop stop-color="#7f4619" />
+                <stop offset=".36" stop-color="#ffcb76" />
+                <stop offset=".55" stop-color="#b56c2b" />
+                <stop offset="1" stop-color="#542715" />
+              </linearGradient>
+              <linearGradient id="glass" x2="0" y2="1">
+                <stop stop-color="#de6a10" />
+                <stop offset=".72" stop-color="#fff8ac" />
+                <stop offset="1" stop-color="#e97916" />
+              </linearGradient>
+            </defs>
+            <g stroke="#291d20" stroke-width="2" fill="url(#brass)">
+              <path d="M29 37Q11 3 45 3Q79 3 61 37L57 36Q72 8 45 8Q18 8 33 36Z" />
+              <rect x="30" y="24" width="30" height="17" rx="4" />
+              <path d="M18 56Q45 20 72 56L67 112H23Z" fill="url(#glass)" class="light" />
+              <path d="M11 54Q25 42 25 36H65Q65 42 79 54L77 59H13Z" />
+              <path d="M15 57H22L28 112H22ZM75 57H68L62 112H68Z" />
+              <path d="M22 108H68L77 124H13Z" />
+              <rect x="10" y="124" width="70" height="7" rx="3" />
+              <path d="M23 58L66 109M67 58L24 109" stroke="#6e381b" />
+              <path d="M45 59V110" />
+            </g>
+          </svg>
+        </button>
         <footer>
           © 2026 Sargunpreet Singh<a class="link" href="#home"
             >Back to the start <svg class="up"><use href="#arrow" /></svg

@@ -6,7 +6,9 @@
 
 ## Seven stops through Punjab
 
-Drag the kite or use the arrow keys to fly it. Flip the photo for a question you can answer at the next stop. Select a project to try an example, plan a short lunch break, explore the stickers on the suitcase and guess a result from a survey of 82 students.
+Fly the kite by dragging it or using the arrow keys. Flip the photo in the travel journal for a question you can solve on the train. At [the laptop](https://sargunpreeet.github.io/#projects), choose a project and interact with its sample data. Open **Project details** to see how the app works.
+
+At [Cravewalk](https://sargunpreeet.github.io/#campus), set a budget and a break length, then pick a dish to see how many minutes and rupees remain. Open the suitcase to explore the skills behind the projects. At dusk, use the stars to estimate a result from a survey of 82 students. Tap the lantern to switch the light at the final station.
 
 **My ticket** shows the stops you’ve visited on this trip. Pick a stamp to jump to any section or download a PNG souvenir. Stamps reset when the page reloads. The control to pause motion is on the ticket. The site follows the reduced motion setting on your device. Sound is optional and off by default.
 
@@ -26,7 +28,7 @@ GitHub Pages publishes the root of the `main` branch. The old `/journey/` previe
 Serve this directory with any static HTTP server or open `index.html` directly. Using HTTP lets the ticket download include the illustrated landscape. There are no build steps, API keys or package dependencies.
 
 - `index.html` contains the sections, navigation and sharing metadata.
-- `journey.css` and `details.css` style the route and project examples.
+- `journey.css`, `scenes.css` and `details.css` style the route, interactive objects and examples.
 - `examples.js` contains the four examples and their sample data.
 - `journey.js` manages the ticket, campus meal planner, suitcase, research and audio settings.
 - `motion.js` draws the sky and controls the kite, scenery and train.

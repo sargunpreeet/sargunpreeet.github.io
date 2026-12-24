@@ -3,6 +3,7 @@ const guess = byId("guess"),
   answer = byId("answer");
 chart.innerHTML = "<i></i>".repeat(100);
 const dots = Array.from(chart.children);
+dots.forEach((s, i) => s.style.setProperty("--n", i));
 function drawEstimate(value) {
   byId("pct").textContent = value + "%";
   dots.forEach((dot, i) => dot.classList.toggle("lit", i < value));
@@ -12,6 +13,7 @@ guess.oninput = () => drawEstimate(+guess.value);
 answer.onclick = () => {
   const show = !guess.disabled;
   guess.disabled = show;
+  chart.classList.toggle("solved", show);
   guess.style.visibility = show ? "hidden" : "visible";
   byId("guess-label").textContent = show ? "Reported feeling refreshed" : "Your estimate";
   drawEstimate(show ? 17 : +guess.value);
@@ -108,9 +110,15 @@ const navigation = $$("#guide a,nav a");
 function visit(index) {
   if (index === active) return;
   active = index;
+  const firstVisit = !visited.has(index);
   visited.add(index);
   stampLinks[index].classList.add("stamped");
+  stops.forEach((s, i) => s.classList.toggle("here", i === index));
   byId("count").textContent = visited.size;
+  if (firstVisit && !paused)
+    byId("count").animate([{ scale: "1" }, { scale: "1.38", rotate: "-14deg" }, { scale: "1" }], {
+      duration: 460,
+    });
   byId("ticket-text").textContent =
     visited.size === 7
       ? "All seven stops stamped. Thanks for coming along!"
@@ -167,8 +175,21 @@ byId("download").onclick = async () => {
   ctx.fillStyle = "#fff7e3";
   ctx.fillRect(0, 0, 1500, 830);
   const scene = $(".backdrop img");
-  if (location.protocol !== "file:") ctx.drawImage(scene, 0, 515, 1672, 426, 0, 497, 1500, 333);
-  else {
+  const engine = $("#train img");
+  if (location.protocol !== "file:") await Promise.allSettled([scene.decode(), engine.decode()]);
+  if (location.protocol !== "file:" && scene.naturalWidth) {
+    ctx.drawImage(scene, 0, 515, 1672, 426, 0, 497, 1500, 333);
+    ctx.fillStyle = "#1d392e";
+    ctx.fillRect(0, 755, 1500, 43);
+    ctx.fillStyle = "#52482f";
+    for (let x = 0; x < 1500; x += 18) ctx.fillRect(x, 750, 13, 6);
+    ctx.fillStyle = "#241f17";
+    ctx.fillRect(0, 747, 1500, 4);
+    if (engine.naturalWidth) ctx.drawImage(engine, 154, 594, 675, 225);
+    ctx.fillStyle = "#fff3c6";
+    ctx.font = "bold 21px monospace";
+    ctx.fillText("SARGUNPREEET.GITHUB.IO", 1123, 784);
+  } else {
     ctx.fillStyle = "#173632";
     ctx.fillRect(0, 544, 1500, 286);
     ctx.fillStyle = "#ffda99";
@@ -256,11 +277,18 @@ byId("portrait").onclick = function () {
 };
 
 let featured = 0;
-const preview = byId("project-view");
+const preview = byId("project-view"),
+  desk = byId("desk-app");
 const options = projects.map((p, i) => {
   const btn = document.createElement("button");
   btn.innerHTML = "<small>0" + (i + 1) + "</small>" + p.title + icon("arrow");
-  btn.onclick = () => selectProject(i);
+  btn.onclick = () => {
+    selectProject(i);
+    const rect = $(".feature").getBoundingClientRect();
+    if (rect.bottom > innerHeight && rect.top > innerHeight * 0.35) {
+      $(".feature").scrollIntoView({ block: "center", behavior: paused ? "instant" : "smooth" });
+    }
+  };
   $(".project-list").appendChild(btn);
   return btn;
 });
@@ -271,19 +299,15 @@ function selectProject(i) {
   byId("feature-name").textContent = project.title;
   byId("number").textContent = "0" + (featured + 1) + " / 04";
   byId("feature-summary").textContent = project.summary;
-  preview.innerHTML =
-    featured < 2
-      ? '<img src="assets/' +
-        ["querycanvas", "sitepulse"][featured] +
-        '.jpg" alt="' +
-        project.title +
-        ' sample dashboard">'
-      : project.artwork;
+  desk.innerHTML = project.widget.replace(/(id|for)="([^"]+)"/g, '$1="desk-$2"');
+  project.setup((id) => byId("desk-" + id));
+  byId("full-app").hidden = !project.demo;
+  if (project.demo) byId("full-app").href = "https://sargunpreeet.github.io/" + project.repo + "/";
   preview.setAttribute("aria-label", "Explore " + project.title);
   byId("open-repo").href = "https://github.com/sargunpreeet/" + project.repo;
   byId("try").dataset.open = preview.dataset.open = featured;
   if (!paused)
-    preview.firstElementChild.animate(
+    desk.animate(
       [
         { opacity: 0.2, translate: "0 6px" },
         { opacity: 1, translate: "0 0" },
@@ -295,6 +319,7 @@ selectProject(0);
 byId("next").onclick = () => selectProject(featured + 1);
 byId("prev").onclick = () => selectProject(featured - 1);
 $(".work").addEventListener("keydown", (e) => {
+  if (e.target.closest("select,input,#desk-app")) return;
   if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
   e.preventDefault();
   selectProject(featured + (e.key === "ArrowRight" ? 1 : -1));
@@ -307,6 +332,7 @@ const meals = [
   ["Chole rice", 110, 25],
   ["Paneer roll", 130, 15],
 ];
+let chosen = -1;
 function lunch() {
   const budget = +byId("price").value,
     time = +byId("minutes").value;
@@ -314,29 +340,51 @@ function lunch() {
   byId("timeOut").textContent = time + " min";
   let total = 0;
   byId("meals").innerHTML = meals
-    .map(([dish, cost, mins]) => {
+    .map(([dish, cost, mins], index) => {
       const fits = budget >= cost && time >= mins;
       total += Number(fits);
       return (
-        '<div class="' +
+        '<button type="button" data-item="' +
+        index +
+        '" class="' +
         (fits ? "fit" : "over") +
-        '"><span>' +
+        '" aria-pressed="' +
+        (chosen === index) +
+        '"' +
+        (fits ? "" : " disabled") +
+        "><span>" +
         dish +
         "</span><span>₹" +
         cost +
         "</span><span>" +
         mins +
-        ' min</span><b aria-label="' +
-        (fits ? "Fits" : "Outside limits") +
-        '">' +
+        " min</span><b>" +
         (fits ? "✓" : "×") +
-        "</b></div>"
+        "</b></button>"
       );
     })
     .join("");
+  updateReceipt();
   byId("food-result").textContent =
     total + (total === 1 ? " option fits" : " options fit") + " your break and budget";
 }
+function updateReceipt() {
+  const dish = meals[chosen],
+    cash = +byId("price").value,
+    mins = +byId("minutes").value;
+  if (dish && (cash < dish[1] || mins < dish[2])) chosen = -1;
+  $$("#meals button").forEach((b, i) => b.setAttribute("aria-pressed", i === chosen));
+  byId("lunch-note").textContent =
+    chosen < 0
+      ? "Choose a meal above"
+      : "Left after lunch  ·  ₹" + (cash - dish[1]) + "  /  " + (mins - dish[2]) + " min";
+}
+byId("meals").onclick = (e) => {
+  const row = e.target.closest("button");
+  if (!row || row.disabled) return;
+  chosen = chosen === +row.dataset.item ? -1 : +row.dataset.item;
+  updateReceipt();
+};
 byId("price").oninput = byId("minutes").oninput = lunch;
 lunch();
 const decals = [
@@ -379,3 +427,26 @@ function chooseSkill(i) {
   byId("skill-info").innerHTML = "<h3>" + name + "</h3><p>" + info + "</p>" + action;
 }
 chooseSkill(1);
+let unpacked = false;
+function setBag(on) {
+  unpacked = true;
+  $(".valise").classList.toggle("opened", on);
+  byId("tools-inside").inert = !on;
+  byId("unpack").setAttribute("aria-expanded", on);
+  byId("unpack").textContent = on ? "Close suitcase" : "Open suitcase";
+}
+byId("tools-inside").inert = true;
+byId("unpack").onclick = () => setBag(!$(".valise").classList.contains("opened"));
+const bagWatcher = new IntersectionObserver(
+  ([entry]) => {
+    if (entry.isIntersecting) {
+      if (!unpacked) setBag(true);
+      bagWatcher.disconnect();
+    }
+  },
+  { threshold: 0.28 },
+);
+bagWatcher.observe($(".valise"));
+byId("lantern").onclick = function () {
+  this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true");
+};

@@ -872,27 +872,6 @@ section {
   width: min(100%, 72svh);
   border-radius: 3px;
 }
-.screen {
-  width: 100%;
-  aspect-ratio: 1.86;
-  overflow: hidden;
-  display: grid;
-  background: #193a36;
-  place-items: center;
-  border: 1px solid #0d343027;
-  position: relative;
-}
-.screen img {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  object-fit: cover;
-  object-position: top;
-  transition: transform 0.4s;
-}
-.screen:hover img {
-  transform: scale(1.045);
-}
 .caption {
   justify-content: space-between;
   margin: 15px 0 5px;
@@ -931,43 +910,7 @@ section {
   height: 40px;
   min-height: 40px;
 }
-.mock {
-  display: block;
-  text-align: left;
-  box-shadow: 2px 6px 16px #09232263;
-}
-.receipt {
-  background: #fff0cd;
-  color: #381e16;
-  transform: rotate(-4deg);
-  width: 58%;
-  padding: 4%;
-  font: clamp(12px, 1.1vw, 20px) / 1.8 var(--mono);
-}
-.receipt span,
-.receipt small {
-  display: flex;
-  justify-content: space-between;
-}
-.receipt small {
-  border-bottom: 1px dashed #3337;
-  margin-bottom: 5%;
-}
-.total {
-  border-top: 1px dashed #3337;
-  margin-top: 5%;
-}
-.code {
-  width: 78%;
-  font: clamp(13px, 1.4vw, 24px) / 1.65 var(--mono);
-  padding: 6%;
-  background: #12252e;
-  color: var(--paper);
-  border-radius: 10px;
-}
-.code strong {
-  color: #f9b476;
-}
+
 .paper {
   background: var(--paper);
   padding: clamp(22px, 2.6vw, 45px);
@@ -1039,14 +982,6 @@ input[type="range"] {
   font-weight: 700;
   font-size: 15px;
   margin-bottom: 10px;
-}
-#meals > div {
-  display: grid;
-  grid-template-columns: 1.4fr 0.7fr 0.9fr auto;
-  gap: 5px;
-  padding: 9px 0;
-  border-top: 1px dashed #33433c5c;
-  font-size: clamp(13px, 1.12vw, 20px);
 }
 #meals b {
   color: #21715c;
@@ -1390,9 +1325,7 @@ footer .link {
   #guide {
     right: 1vw;
   }
-  .feature .link {
-    display: none;
-  }
+
   .hero-text p {
     max-width: 21em;
   }
@@ -1596,10 +1529,7 @@ footer .link {
     font-size: 16px;
     padding: 9px 0;
   }
-  .feature .link,
-  .project-intro .link {
-    display: none;
-  }
+
   .feature {
     width: 100%;
     transform: rotate(0);
@@ -1630,9 +1560,6 @@ footer .link {
     width: 100%;
     transform: rotate(0);
     padding: 20px;
-  }
-  #meals > div {
-    grid-template-columns: 1.4fr 0.7fr 0.95fr 15px;
   }
   #skill-info {
     min-height: 0;
@@ -1754,9 +1681,7 @@ footer .link {
   #rail {
     z-index: -1;
   }
-  #haze {
-    opacity: 1 !important;
-  }
+
   .depart {
     bottom: 9%;
   }
