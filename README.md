@@ -1,31 +1,36 @@
-# Sargunpreet Singh
+# Punjab Express · Sargunpreet Singh
 
-[Open the portfolio](https://sargunpreeet.github.io/) · [LinkedIn](https://www.linkedin.com/in/sargunpreetsingh/)
+[Explore the portfolio](https://sargunpreeet.github.io/) · [GitHub](https://github.com/sargunpreeet) · [LinkedIn](https://www.linkedin.com/in/sargunpreetsingh/)
 
-[![Sargunpreet Singh — Data Analytics and AI](assets/preview.jpg)](https://sargunpreeet.github.io/)
+[![The Punjab Express crossing mustard fields at sunrise](assets/preview.jpg)](https://sargunpreeet.github.io/)
 
-I build tools for checking the numbers behind an answer. Each project has a small interactive example on the site.
+## Seven stops through Punjab
 
-- **[QueryCanvas](https://github.com/sargunpreeet/QueryCanvas)** lets you filter synthetic sales by month and category.
-- **[SitePulse AI](https://github.com/sargunpreeet/sitepulse-ai)** compares mobile and desktop audits across 30 sample days.
-- **[Online Food Ordering System](https://github.com/sargunpreeet/Online-Food-Ordering-System)** follows two sample orders through a MySQL schema.
-- **[Food Management System](https://github.com/sargunpreeet/Food-Management-System)** shows how the quantity sold changes a bill and the remaining stock.
+Drag the kite or use the arrow keys to fly it. Flip the photo for a question you can answer at the next stop. Select a project to try an example, plan a short lunch break, explore the stickers on the suitcase and guess a result from a survey of 82 students.
 
-The first two examples use data from the projects’ sample generators. The last two illustrate the SQL and C++ examples in JavaScript.
+**My ticket** shows the stops you’ve visited on this trip. Pick a stamp to jump to any section or download a PNG souvenir. Stamps reset when the page reloads. The control to pause motion is on the ticket. The site follows the reduced motion setting on your device. Sound is optional and off by default.
 
-## Exploring the site
+## Project examples
 
-Use the arrow buttons, left and right keys, or a horizontal swipe to switch skies. Move your pointer across the stars to connect them. Sound starts muted. The site respects reduced motion preferences.
+- [QueryCanvas](https://github.com/sargunpreeet/QueryCanvas) shows the sample generator’s 2025 order counts and sales by month and category. The example stores currency in cents.
+- [SitePulse AI](https://github.com/sargunpreeet/sitepulse-ai) lets you compare sample mobile and desktop audits over 30 days.
+- [Online Food Ordering System](https://github.com/sargunpreeet/Online-Food-Ordering-System) illustrates the MySQL order logic with two sample receipts.
+- [Food Management System](https://github.com/sargunpreeet/Food-Management-System) illustrates the C++ billing and inventory rules with an adjustable order quantity.
 
-## Development
+The interactive examples run locally in JavaScript. The first two projects also link to their full public demos. Cravewalk’s lunch planner is a concept with illustrative menu items, prices and times. Only the aggregate survey result is included.
 
-Open `index.html` locally or serve this directory over HTTP. GitHub Pages serves the root of the main branch. There is no build step.
+## Running the site
 
-- `index.html` holds the page sections and links.
-- `style.css` handles typography, responsive layout and transitions.
-- `projects.js` supplies the project descriptions, sample records and demo logic.
-- `site.js` controls the sky, navigation, survey and skills.
-- `assets/` contains the portrait, illustrated skies, preview and optional ambience.
-- `fonts/` contains DM Sans and Instrument Serif with their SIL Open Font Licenses.
+GitHub Pages publishes the root of the `main` branch. The old `/journey/` preview link forwards visitors to the homepage and preserves links to individual stops.
 
-The sky illustrations and ambient sound were generated for this portfolio with OpenAI tools.
+Serve this directory with any static HTTP server or open `index.html` directly. Using HTTP lets the ticket download include the illustrated landscape. There are no build steps, API keys or package dependencies.
+
+- `index.html` contains the sections, navigation and sharing metadata.
+- `journey.css` and `details.css` style the route and project examples.
+- `examples.js` contains the four examples and their sample data.
+- `journey.js` manages the ticket, campus meal planner, suitcase, research and audio settings.
+- `motion.js` draws the sky and controls the kite, scenery and train.
+- `assets/` contains the supplied portrait, project screenshots, illustrations, ambience and social preview.
+- `fonts/` contains Fraunces, Damion, Caveat and DM Sans with their SIL Open Font Licenses.
+
+The original illustrations and countryside ambience were generated for this portfolio with OpenAI tools.

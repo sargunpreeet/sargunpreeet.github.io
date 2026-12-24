@@ -3,28 +3,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sargunpreet Singh — Data Analytics &amp; AI</title>
+    <meta name="theme-color" content="#addfdf" />
+    <title>Sargunpreet Singh · Data Analytics &amp; AI</title>
     <meta
       name="description"
-      content="Explore QueryCanvas, SitePulse AI, and work by Sargunpreet Singh, a BCA student at Lovely Professional University and co-founder of Cravewalk."
+      content="Take a train through Punjab with Sargunpreet Singh. Explore his data projects, try a campus food finder and see what 82 students said about sleep."
     />
-    <meta name="theme-color" content="#050912" />
-    <link rel="canonical" href="https://sargunpreeet.github.io/" />
-    <meta property="og:title" content="Sargunpreet Singh — Data Analytics &amp; AI" />
+    <meta property="og:title" content="Sargunpreet Singh · Data Analytics &amp; AI" />
     <meta
       property="og:description"
-      content="Explore my projects, try the numbers, and see how I built each one."
+      content="A journey through Punjab, from my campus at LPU to the data tools I build."
     />
-    <meta property="og:image" content="https://sargunpreeet.github.io/assets/preview.jpg" />
-    <meta property="og:image:alt" content="Sargunpreet Singh, Data Analytics and AI, under a ringed planet at sunset" />
-    <meta property="og:url" content="https://sargunpreeet.github.io/" />
     <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://sargunpreeet.github.io/" />
+    <meta property="og:url" content="https://sargunpreeet.github.io/" />
+    <meta property="og:image" content="https://sargunpreeet.github.io/assets/preview.jpg?v=2" />
+    <meta
+      property="og:image:alt"
+      content="A red kite rises above a steam train crossing fields of mustard in Punjab at sunrise."
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="./assets/orbit.svg" />
-    <link rel="preload" href="./assets/saturn.webp" as="image" fetchpriority="high" />
-    <link rel="stylesheet" href="./style.css" />
-    <script src="./projects.js" defer></script>
-    <script src="./site.js" defer></script>
+    <link rel="icon" href="assets/ss.svg" />
+    <link rel="preload" as="image" href="assets/punjab.webp" />
+    <link rel="preload" as="image" href="assets/express.webp" />
+    <link rel="stylesheet" href="journey.css" />
+    <link rel="stylesheet" href="details.css" />
+    <script defer src="examples.js"></script>
+    <script defer src="journey.js"></script>
+    <script defer src="motion.js"></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -57,96 +63,192 @@
         <path d="M20 10c0 5.2-8 12-8 12s-8-6.8-8-12a8 8 0 0 1 16 0Z" />
         <circle cx="12" cy="10" r="2.5" />
       </symbol>
+
+      <symbol viewBox="0 0 24 24" id="pass">
+        <path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="lines"><path d="M2 7h20M2 16h20" /></symbol>
+      <symbol viewBox="0 0 24 24" id="turn"><path d="M3 11a9 9 0 1 1 1 5 M3 4v7h7" /></symbol>
     </svg>
+
     <a class="skip" href="#projects">Skip to projects</a>
-    <header id="header">
-      <div class="top wrap">
-        <a class="brand" href="#home" aria-label="Sargunpreet Singh home"
-          ><span>SS</span
-          ><svg viewBox="0 0 70 52" aria-hidden="true">
-            <ellipse cx="35" cy="26" rx="34" ry="10" transform="rotate(-24,35,26)" />
-            <use href="#spark" x="53" y="4" width="13" height="13" /></svg
-        ></a>
-        <nav id="nav" aria-label="Main">
-          <a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a
-          ><a href="#about">About</a><a href="#skills">Skills</a>
-        </nav>
-        <div class="tools">
-          <button id="sound" aria-pressed="false" aria-label="Ambient sound" title="Ambient sound">
-            <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span
-            ><span class="sound-label">Sound off</span>
-          </button>
-          <a href="#contact" class="connect"
-            >Let’s talk <svg><use href="#up-right" /></svg
-          ></a>
-          <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation">
-            <span></span><span></span>
-          </button>
-        </div>
+    <div class="backdrop" aria-hidden="true">
+      <img src="assets/punjab.webp" fetchpriority="high" alt="" />
+      <img src="assets/valley.webp" alt="" />
+      <img src="assets/campus.webp" alt="" />
+      <img src="assets/evening.webp" alt="" />
+      <img src="assets/station.webp" alt="" />
+      <div id="haze"></div>
+    </div>
+    <canvas id="air" aria-hidden="true"></canvas>
+    <header id="bar">
+      <a class="brand" href="#home" aria-label="Sargunpreet Singh home">
+        <svg viewBox="0 0 100 65" aria-hidden="true">
+          <path d="M4 24h22M9 31h14M13 38h11M74 24h22M77 31h14M76 38h11" stroke-width="3" />
+          <circle cx="50" cy="31" r="26" stroke-width="2.5" />
+          <circle cx="50" cy="31" r="22.8" stroke-width="1" />
+          <text x="49" y="40" font-size="28" text-anchor="middle" transform="rotate(-8 50 31)">SS</text>
+        </svg>
+      </a>
+      <nav id="nav" aria-label="Portfolio">
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#campus">Cravewalk</a
+        ><a href="#skills">Skills</a><a href="#research">Research</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <button
+          id="sound"
+          title="Play countryside ambience"
+          aria-label="Countryside ambience"
+          aria-pressed="false"
+        >
+          <span class="wave"><b></b><b></b><b></b><b></b><b></b></span><span>Sound off</span>
+        </button>
+        <button class="ticket-button" data-ticket>
+          <svg><use href="#pass" /></svg> My ticket <i id="count" aria-label="Stops visited">1</i>
+        </button>
+        <button class="circle" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+          <svg><use href="#lines" /></svg>
+        </button>
       </div>
-      <div class="progress"></div>
     </header>
-    <audio id="ambience" loop preload="none" src="./assets/night.mp3"></audio>
+    <audio id="railway" src="assets/railway.mp3" preload="none" loop></audio>
+    <aside id="guide" aria-label="Journey stops"></aside>
+    <div class="scenery" id="rail">
+      <div class="train-bed"></div>
+      <div class="track"></div>
+      <div id="train">
+        <img src="assets/express.webp" alt="" draggable="false" />
+        <div class="lamp"></div>
+        <button data-ticket aria-label="Open your train ticket" title="Show my ticket"></button>
+      </div>
+      <div class="flowers"></div>
+    </div>
     <main>
-      <section id="home" aria-labelledby="my-name">
-        <div class="sky" aria-hidden="true">
-          <img class="landscape active" src="./assets/saturn.webp" alt="" fetchpriority="high" />
-          <img class="landscape" src="./assets/earth.webp" alt="" fetchpriority="low" />
-          <img class="landscape" src="./assets/eclipse.webp" alt="" fetchpriority="low" />
-        </div>
-        <canvas id="stars" aria-hidden="true"></canvas>
-        <div class="intro wrap">
-          <div class="kicker">
-            <svg><use href="#spark" /></svg> Data Analytics &amp; AI
-          </div>
-          <h1 id="my-name">Sargunpreet<br /><em>Singh</em></h1>
-          <p>I build tools that let you ask questions about data and see how the answers add up.</p>
-          <div class="actions">
-            <a class="pill" href="#projects"
-              >View projects <svg class="down"><use href="#arrow" /></svg
-            ></a>
-            <a
-              class="circle"
-              href="https://github.com/sargunpreeet"
-              target="_blank"
-              rel="noopener"
-              aria-label="GitHub profile"
-              title="GitHub"
-              ><svg><use href="#github" /></svg
-            ></a>
-            <a
-              class="circle"
-              href="https://www.linkedin.com/in/sargunpreetsingh/"
-              target="_blank"
-              rel="noopener"
-              aria-label="LinkedIn profile"
-              title="LinkedIn"
-              ><svg><use href="#linkedin" /></svg
-            ></a>
-          </div>
-        </div>
-        <div class="ground wrap">
-          <a class="scroll mono" href="#projects"><i></i>Scroll to explore</a>
-          <div class="switcher" role="group" aria-label="Sky scene">
-            <div aria-live="polite" aria-atomic="true" class="scene-name mono">
-              <span id="scene-no">01</span><span class="rule"></span><span id="scene-title">Saturn</span>
+      <section id="home" data-time="06:15" data-name="Departure" data-bg="0">
+        <div class="content start">
+          <div class="hero-text">
+            <div class="eyebrow">
+              <svg viewBox="0 0 34 21">
+                <path fill="currentColor" stroke="none" d="M7 17a10 10 0 0 1 20 0z" />
+                <path
+                  stroke-width="2"
+                  d="M1 20h32M17 1v3M9 3l1.5 2.6M3 9l2.5 1.5M25 3l-1.5 2.6M31 9l-2.5 1.5M1 16h3m26 0h3"
+                />
+              </svg>
+              Data Analytics &amp; AI
             </div>
-            <button class="circle" id="prev" aria-label="Previous sky scene">
-              <svg class="left"><use href="#arrow" /></svg>
-            </button>
-            <button class="circle" id="next" aria-label="Next sky scene">
-              <svg><use href="#arrow" /></svg>
-            </button>
+            <h1>
+              Sargunpreet<br /><em
+                >Singh<svg viewBox="0 0 316 33" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    stroke="none"
+                    d="M2 27Q124 -9 308 7 Q324 10 309 12 Q154 3 13 32Q3 33 2 27 M164 17Q256 6 291 15 Q262 15 164 20Z"
+                  /></svg
+              ></em>
+            </h1>
+            <p>
+              I build tools that let you follow an AI answer back to the data. I also lead design at
+              Cravewalk.
+            </p>
+            <div class="actions">
+              <a href="#projects" class="pill"
+                >View projects <svg class="down"><use href="#arrow" /></svg
+              ></a>
+              <a
+                class="circle"
+                aria-label="GitHub"
+                title="GitHub"
+                target="_blank"
+                rel="noopener"
+                href="https://github.com/sargunpreeet"
+                ><svg><use href="#github" /></svg
+              ></a>
+              <a
+                class="circle"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                target="_blank"
+                rel="noopener"
+                href="https://www.linkedin.com/in/sargunpreetsingh/"
+                ><svg><use href="#linkedin" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div id="kite-zone">
+          <svg id="threads" aria-hidden="true">
+            <path id="string" stroke-width="1.2" />
+            <path id="ribbon" stroke-width="1.8" />
+          </svg>
+          <button id="kite" aria-label="Fly the kite. Drag, tap or use arrow keys" title="Fly the kite">
+            <svg viewBox="0 0 100 115" aria-hidden="true">
+              <path fill="#f34b20" stroke="#9b341a" stroke-width="1" d="M50 2L98 49L50 103L2 49Z" />
+              <path fill="#bd271c" stroke="none" d="M50 103L50 2 2 49Z" />
+              <path
+                fill="#ffcf5d"
+                stroke="none"
+                d="M2 49L15 36Q50 21 85 36L98 49Q50 22 2 49M50 87L65 113L50 107L35 113Z"
+              />
+              <path stroke="#6a2b1e" stroke-width="1" d="M50 3L50 105M2 49Q50 16 98 49" />
+            </svg>
+          </button>
+          <div id="kite-hint">
+            Fly me!<svg viewBox="0 0 65 44"><path d="M2 35Q42 50 55 4M43 13l13-10 4 17" /></svg>
+          </div>
+        </div>
+        <a href="#about" class="depart"
+          ><span></span> Scroll to travel <svg class="down"><use href="#arrow" /></svg
+        ></a>
+      </section>
+      <section id="about" data-time="08:00" data-name="About" data-bg="1">
+        <div class="content spread">
+          <button class="postcard" id="portrait" aria-pressed="false" title="Turn over the photograph">
+            <span class="front"
+              ><img src="assets/portrait.webp" alt="Sargunpreet Singh" /><span
+                >Jalandhar, Punjab</span
+              ></span
+            >
+            <span class="reverse"
+              ><strong>At the next stop</strong
+              ><span>Which month had the highest electronics revenue?</span
+              ><span>Try the QueryCanvas example to find out.</span><span>— Sargunpreet</span></span
+            >
+            <span class="flip"
+              ><svg><use href="#turn" /></svg
+            ></span>
+          </button>
+          <div class="bio">
+            <span class="stop"></span>
+            <h2>Who’s <em>aboard?</em></h2>
+            <p>
+              I’m Sargunpreet, a BCA student at Lovely Professional University in Punjab. I graduate in
+              2027.
+            </p>
+            <p>
+              I like taking a number apart. Which orders made up a sales total? What changed between two
+              website audits? I built QueryCanvas and SitePulse AI to answer questions like these.
+            </p>
+            <p>
+              I also co-founded <a class="inline" href="#campus">Cravewalk</a>, where I work on a
+              different kind of problem. Can you get lunch and still make it to class?
+            </p>
+            <a
+              class="link"
+              target="_blank"
+              rel="noopener"
+              href="https://www.linkedin.com/in/sargunpreetsingh/"
+              >More on LinkedIn <svg><use href="#up-right" /></svg
+            ></a>
           </div>
         </div>
       </section>
-      <section id="projects" class="band" aria-labelledby="work-title">
-        <div class="wrap">
-          <div class="kicker">
-            <svg><use href="#spark" /></svg> 01 / Projects
-          </div>
-          <div class="line-title">
-            <h2 id="work-title">Selected <em>work</em></h2>
+      <section id="projects" data-time="10:30" data-name="Projects" data-bg="1">
+        <div class="content work">
+          <div class="project-intro">
+            <span class="stop"></span>
+            <h2>Selected <em>work</em></h2>
+            <div class="project-list" role="group" aria-label="Choose a project"></div>
             <a
               class="link"
               href="https://github.com/sargunpreeet?tab=repositories"
@@ -155,163 +257,175 @@
               >All repositories <svg><use href="#up-right" /></svg
             ></a>
           </div>
-          <div id="cards"></div>
-          <noscript
-            ><a href="https://github.com/sargunpreeet/QueryCanvas">QueryCanvas</a> ·
-            <a href="https://github.com/sargunpreeet/sitepulse-ai">SitePulse AI</a> ·
-            <a href="https://github.com/sargunpreeet/Online-Food-Ordering-System"
-              >Online Food Ordering System</a
-            >
-            ·
-            <a href="https://github.com/sargunpreeet/Food-Management-System"
-              >Food Management System</a
-            ></noscript
-          >
-        </div>
-      </section>
-      <section id="about" class="band" aria-labelledby="about-title">
-        <div class="wrap">
-          <div class="bio">
-            <div class="portrait-wrap">
-              <div class="portrait">
-                <img
-                  src="./assets/portrait.webp"
-                  width="400"
-                  height="400"
-                  loading="lazy"
-                  alt="Sargunpreet Singh"
-                />
-              </div>
-              <div class="orbit-line">
-                <svg><use href="#spark" /></svg><i></i>
-              </div>
-              <div class="location mono">
-                <svg><use href="#pin" /></svg> Jalandhar, India
-              </div>
+          <article class="feature" aria-live="polite">
+            <div class="photo-frame">
+              <button id="project-view" class="screen" aria-label="Try this project"></button>
+              <div class="caption"><strong id="feature-name"></strong><span id="number"></span></div>
             </div>
-            <div>
-              <div class="kicker">
-                <svg><use href="#spark" /></svg> 02 / About me
-              </div>
-              <h2 id="about-title">Hi, I’m <em>Sargunpreet.</em></h2>
-              <p>
-                When an AI tool gives me a number, my first question is usually “Which rows did it
-                count?” I built <button class="inline" data-open="0">QueryCanvas</button> so I could see
-                for myself.
-              </p>
-              <p>
-                I’m studying Computer Applications at Lovely Professional University in Punjab,
-                graduating in 2027. I also co-founded
-                <a
-                  class="inline"
-                  href="https://www.linkedin.com/company/cravewalk/"
-                  target="_blank"
-                  rel="noopener"
-                  >Cravewalk</a
-                >, where I lead product design and UX.
-              </p>
-              <p>
-                At Cravewalk, we’re designing a campus food guide around a question I hear between
-                classes. Where can I grab a bite within my budget and still make it to the next lecture?
-              </p>
-              <a
-                class="link"
-                href="https://www.linkedin.com/in/sargunpreetsingh/"
-                target="_blank"
-                rel="noopener"
-                >More on LinkedIn <svg><use href="#up-right" /></svg
+            <div id="feature-summary"></div>
+            <div class="actions">
+              <button class="pill" id="try">
+                Try the example <svg><use href="#arrow" /></svg></button
+              ><a class="link" id="open-repo" target="_blank" rel="noopener"
+                >Source code <svg><use href="#up-right" /></svg
               ></a>
+              <button id="prev" class="circle" aria-label="Previous project">
+                <svg class="left"><use href="#arrow" /></svg>
+              </button>
+              <button id="next" class="circle" aria-label="Next project">
+                <svg><use href="#arrow" /></svg>
+              </button>
             </div>
+          </article>
+        </div>
+      </section>
+      <section id="campus" data-time="13:05" data-name="Cravewalk" data-bg="2">
+        <div class="content spread">
+          <div class="bio">
+            <span class="stop"></span>
+            <h2>Lunch <em>between classes</em></h2>
+            <p>
+              At LPU, a short break can disappear on the walk across campus. As Cravewalk’s co-founder
+              and design lead, I’m exploring how to show students which food stops fit their route.
+            </p>
+            <p>
+              Try planning a lunch break. Choose your budget and the time you have to walk, order and
+              eat.
+            </p>
+            <a
+              class="link"
+              href="https://www.linkedin.com/company/cravewalk/"
+              target="_blank"
+              rel="noopener"
+              >Cravewalk on LinkedIn <svg><use href="#up-right" /></svg
+            ></a>
           </div>
-          <div class="study">
-            <div>
-              <div class="kicker">
-                <svg><use href="#spark" /></svg> Student research · R &amp; ggplot2
-              </div>
-              <h3>How many students woke up <em>feeling refreshed?</em></h3>
-              <p>
-                I surveyed 82 students about sleep and student life. I cleaned the responses in R and
-                plotted the results with ggplot2.
-              </p>
+          <div class="paper food">
+            <div class="food-title">
+              <b>Crave<span>walk</span></b
+              ><small class="mono">Concept · Sample data</small>
             </div>
-            <div class="guess">
-              <div class="chart-top">
-                <span class="mono" id="guess-label">Your estimate</span
-                ><output for="guess" id="pct">50%</output>
-              </div>
-              <div id="constellation" aria-hidden="true"></div>
-              <input
-                type="range"
-                min="0"
-                max="100"
-                value="50"
-                id="guess"
-                aria-label="Percentage of students who felt refreshed"
-              />
-              <div class="reveal-row">
-                <button id="answer" class="connect">
-                  Reveal result <svg><use href="#arrow" /></svg></button
-                ><span id="response" aria-live="polite">Drag to guess the percentage.</span>
-              </div>
+            <div class="sliders">
+              <label
+                >Budget <output id="moneyOut" for="price">₹100</output
+                ><input type="range" min="50" max="200" step="10" value="100" id="price"
+              /></label>
+              <label
+                >Break <output id="timeOut" for="minutes">20 min</output
+                ><input type="range" min="10" max="40" step="5" value="20" id="minutes"
+              /></label>
             </div>
+            <div id="food-result" aria-live="polite"></div>
+            <div id="meals"></div>
           </div>
         </div>
       </section>
-      <section id="skills" class="band" aria-labelledby="skill-title">
-        <div class="wrap skills-layout">
-          <div>
-            <div class="kicker">
-              <svg><use href="#spark" /></svg> 03 / Skills
-            </div>
-            <h2 id="skill-title">My <em>toolkit</em></h2>
-            <p>Pick a tool to see where I’ve used it.</p>
+      <section id="skills" data-time="16:40" data-name="Skills" data-bg="3">
+        <div class="content spread">
+          <div class="bio">
+            <span class="stop"></span>
+            <h2>What I <em>pack</em></h2>
+            <p>Pick a sticker to see how I use that tool.</p>
             <div id="skill-info" aria-live="polite"></div>
           </div>
-          <div id="orbits" role="group" aria-label="Choose a skill">
-            <div class="loop l1"></div>
-            <div class="loop l2"></div>
-            <div class="loop l3"></div>
-            <div class="sun"></div>
+          <div class="bag" role="group" aria-label="Skills on my suitcase">
+            <img src="assets/bag.webp" loading="lazy" alt="" />
           </div>
         </div>
       </section>
-      <section id="contact" aria-labelledby="contact-title">
-        <div class="wrap">
-          <div class="kicker">
-            <svg><use href="#spark" /></svg> 04 / Contact
+      <section id="research" data-time="18:20" data-name="Research" data-bg="3">
+        <div class="content spread">
+          <div class="bio">
+            <span class="stop"></span>
+            <h2>How did you <em>sleep?</em></h2>
+            <p>
+              I asked 82 students about sleep and student life. I cleaned their responses in R and used
+              ggplot2 to plot the results.
+            </p>
+            <p>What percentage of students do you think said they felt refreshed when they woke up?</p>
           </div>
-          <h2 id="contact-title">Let’s <em>talk.</em></h2>
-          <p>Have a project in mind or a question about my work? Send me a message on LinkedIn.</p>
-          <div class="actions">
-            <a
-              href="https://www.linkedin.com/in/sargunpreetsingh/"
-              target="_blank"
-              rel="noopener"
-              class="pill"
-              >Connect on LinkedIn <svg><use href="#up-right" /></svg
-            ></a>
-            <a
-              href="https://github.com/sargunpreeet"
-              target="_blank"
-              rel="noopener"
-              class="circle"
-              aria-label="Sargunpreet on GitHub"
-              ><svg><use href="#github" /></svg
-            ></a>
+          <div class="paper study">
+            <div class="chart-top">
+              <span class="mono" id="guess-label">Your estimate</span
+              ><output for="guess" id="pct">50%</output>
+            </div>
+            <div id="constellation" aria-hidden="true"></div>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              id="guess"
+              aria-label="Estimated percentage of students"
+            />
+            <div class="reveal-row">
+              <button id="answer" class="pill">
+                Reveal result <svg><use href="#arrow" /></svg></button
+              ><span id="response" aria-live="polite">One dot represents 1%.</span>
+            </div>
           </div>
         </div>
-        <footer class="wrap">
-          <small>© <span id="year">2026</span> Sargunpreet Singh</small
-          ><a class="link" href="#home"
-            >Back to top <svg class="up"><use href="#arrow" /></svg
+      </section>
+      <section id="contact" data-time="21:00" data-name="Contact" data-bg="4">
+        <div class="content">
+          <div class="bio">
+            <span class="stop"></span>
+            <h2>Let’s <em>talk.</em></h2>
+            <p>
+              Have a dataset you’re curious about, a project idea or an opportunity to share? I’d love to
+              hear from you.
+            </p>
+            <div class="actions">
+              <a
+                class="pill"
+                target="_blank"
+                rel="noopener"
+                href="https://www.linkedin.com/in/sargunpreetsingh/"
+                ><svg><use href="#linkedin" /></svg>Message on LinkedIn
+                <svg><use href="#up-right" /></svg></a
+              ><a
+                class="circle"
+                aria-label="GitHub"
+                href="https://github.com/sargunpreeet"
+                target="_blank"
+                rel="noopener"
+                ><svg><use href="#github" /></svg
+              ></a>
+            </div>
+            <button class="link" data-ticket>
+              <svg><use href="#pass" /></svg> Take your ticket home
+            </button>
+          </div>
+        </div>
+        <footer>
+          © 2026 Sargunpreet Singh<a class="link" href="#home"
+            >Back to the start <svg class="up"><use href="#arrow" /></svg
           ></a>
         </footer>
       </section>
     </main>
+    <dialog id="ticket" aria-labelledby="ticket-heading">
+      <div class="ticket-panel">
+        <div class="ticket-title">
+          <small class="mono">Punjab Express · SS 2027</small
+          ><button class="circle" aria-label="Close ticket" id="close-ticket">
+            <svg><use href="#close" /></svg>
+          </button>
+        </div>
+        <h2 id="ticket-heading">Your <em>ticket</em></h2>
+        <p id="ticket-text"></p>
+        <div id="stamps"></div>
+        <div class="stub">
+          <button id="download" class="pill">
+            Save ticket <svg class="down"><use href="#arrow" /></svg></button
+          ><button id="motion" aria-pressed="false">Pause motion</button>
+        </div>
+      </div>
+    </dialog>
     <dialog id="case" aria-labelledby="case-title">
       <div class="panel">
         <div class="case-top">
-          <span class="kicker" id="case-type"></span
+          <span id="case-type" class="mono"></span
           ><button class="circle" id="dismiss" aria-label="Close project">
             <svg><use href="#close" /></svg>
           </button>
